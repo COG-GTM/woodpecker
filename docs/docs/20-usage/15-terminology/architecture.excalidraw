@@ -614,6 +614,10 @@
         {
           "id": "Kqbwk_qfkALJfhtCIr2eS",
           "type": "arrow"
+        },
+        {
+          "type": "arrow",
+          "id": "cfgFetchArrow01"
         }
       ],
       "updated": 1697530113381,
@@ -725,6 +729,10 @@
         {
           "type": "text",
           "id": "bcUL-u4zkLA9CLG2YdaeN"
+        },
+        {
+          "type": "arrow",
+          "id": "cfgFetchArrow01"
         }
       ],
       "updated": 1697530113381,
@@ -861,12 +869,7 @@
       "roundness": {
         "type": 2
       },
-      "boundElements": [
-        {
-          "type": "text",
-          "id": "uDIWJ5K5mEBL9QaiNk3cS"
-        }
-      ],
+      "boundElements": [],
       "updated": 1697530113381,
       "link": null,
       "locked": false,
@@ -896,7 +899,7 @@
     },
     {
       "type": "text",
-      "version": 53,
+      "version": 55,
       "versionNonce": 1803962459,
       "isDeleted": false,
       "id": "uDIWJ5K5mEBL9QaiNk3cS",
@@ -906,12 +909,12 @@
       "roughness": 0,
       "opacity": 100,
       "angle": 0,
-      "x": 1050.575099048673,
-      "y": 297.96357160200637,
+      "x": 948,
+      "y": 252,
       "strokeColor": "#be4bdb",
-      "backgroundColor": "#b2f2bb",
-      "width": 170.765625,
-      "height": 36.8,
+      "backgroundColor": "transparent",
+      "width": 160,
+      "height": 64.4,
       "seed": 1046069109,
       "groupIds": [],
       "frameId": null,
@@ -920,15 +923,15 @@
       "updated": 1697530113385,
       "link": null,
       "locked": false,
-      "fontSize": 16,
+      "fontSize": 14,
       "fontFamily": 2,
-      "text": "sends events like push, \ntag, ...",
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": "HK1jmIcPmM6Us6Jrynobb",
-      "originalText": "sends events like push, tag, ...",
+      "text": "sends events (push, tag,\nPR, ...); answered 2xx,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "sends events (push, tag,\nPR, ...); answered 2xx,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
       "lineHeight": 1.15,
-      "baseline": 32
+      "baseline": 60
     },
     {
       "type": "arrow",
@@ -1336,18 +1339,15 @@
     },
     {
       "type": "text",
-      "version": 376,- add some images explaining the architecture & terminology with
-pipeline -> workflow -> step
-- combine advanced config usage
-- rename pipeline syntax to workflow syntax (and most references to
-pipeline steps etc as well)
-- update agent registration part
-- add bug note to secrets encryption setting
-- remove usage from readme to point to up-to-date docs page
-- typos
-- closes #1408
-
----------
+      "version": 376,
+      "versionNonce": 1,
+      "isDeleted": false,
+      "id": "fixedTextBackend1",
+      "fillStyle": "solid",
+      "strokeWidth": 4,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
       "angle": 0,
       "x": 1094.1972977313717,
       "y": 681.8988272758752,
@@ -1539,6 +1539,102 @@ pipeline steps etc as well)
       "originalText": "Agent ...",
       "lineHeight": 1.15,
       "baseline": 25
+    },
+    {
+      "type": "arrow",
+      "version": 1,
+      "versionNonce": 2,
+      "isDeleted": false,
+      "id": "cfgFetchArrow01",
+      "fillStyle": "solid",
+      "strokeWidth": 4,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "x": 938,
+      "y": 388,
+      "strokeColor": "#be4bdb",
+      "backgroundColor": "transparent",
+      "width": 345,
+      "height": 178,
+      "seed": 11223344,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "boundElements": [],
+      "updated": 1697530113381,
+      "link": null,
+      "locked": false,
+      "startBinding": {
+        "elementId": "dihpRzuIc-UoRSsOI33SZ",
+        "focus": 0.4,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "PbSQXehWVLYcQGXYFpd-B",
+        "focus": 0.2,
+        "gap": 2
+      },
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          340,
+          -30
+        ],
+        [
+          345,
+          -150
+        ],
+        [
+          312,
+          -178
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "version": 1,
+      "versionNonce": 3,
+      "isDeleted": false,
+      "id": "cfgFetchLabel01",
+      "fillStyle": "hachure",
+      "strokeWidth": 4,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "x": 1314,
+      "y": 262,
+      "strokeColor": "#be4bdb",
+      "backgroundColor": "transparent",
+      "width": 270,
+      "height": 55.2,
+      "seed": 55667788,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "boundElements": [],
+      "updated": 1697530113385,
+      "link": null,
+      "locked": false,
+      "fontSize": 16,
+      "fontFamily": 2,
+      "text": "fetches pipeline config at the commit\n(GitHub: .woodpecker/ folder in one\nGraphQL query; single file via REST)",
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "fetches pipeline config at the commit\n(GitHub: .woodpecker/ folder in one\nGraphQL query; single file via REST)",
+      "lineHeight": 1.15,
+      "baseline": 50
     }
   ],
   "appState": {
