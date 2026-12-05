@@ -899,7 +899,7 @@
     },
     {
       "type": "text",
-      "version": 54,
+      "version": 55,
       "versionNonce": 1803962459,
       "isDeleted": false,
       "id": "uDIWJ5K5mEBL9QaiNk3cS",
@@ -925,11 +925,11 @@
       "locked": false,
       "fontSize": 14,
       "fontFamily": 2,
-      "text": "sends events (push, tag,\nPR, ...); answered 200,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
+      "text": "sends events (push, tag,\nPR, ...); answered 2xx,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
-      "originalText": "sends events (push, tag,\nPR, ...); answered 200,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
+      "originalText": "sends events (push, tag,\nPR, ...); answered 2xx,\nor 202 Accepted after\nWEBHOOK_SYNC_TIMEOUT",
       "lineHeight": 1.15,
       "baseline": 60
     },
