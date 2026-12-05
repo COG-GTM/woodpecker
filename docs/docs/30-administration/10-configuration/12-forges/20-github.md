@@ -114,3 +114,18 @@ Configure if SSL verification should be skipped.
 - Default: `false`
 
 Configures the GitHub OAuth client to only obtain a token that can manage public repositories.
+
+## Forge behavior
+
+### Webhook events
+
+Woodpecker starts a `pull_request` pipeline for the GitHub pull request actions `opened`, `synchronize`, `reopened` and `ready_for_review`, and a `pull_request_closed` pipeline for `closed`. Other pull request actions are ignored. The pull request's draft state is passed to pipelines as [`CI_COMMIT_PULL_REQUEST_DRAFT`](../../../20-usage/50-environment.md#ci_commit_pull_request_draft-forge-support).
+
+GitHub marks a webhook delivery as failed if it gets no response within 10 seconds. Woodpecker waits at most [`WOODPECKER_WEBHOOK_SYNC_TIMEOUT`](../10-server.md#webhook_sync_timeout) (default 5s) for the pipeline to be created, then answers `202 Accepted` and finishes creating it in the background. Errors from background creation are only written to the server log, not to the GitHub delivery. See [`WOODPECKER_FORGE_TIMEOUT`](../10-server.md#forge_timeout) before raising the config fetch timeout.
+
+### Fetching the pipeline config
+
+When the pipeline config is a folder (by default `.woodpecker/`), Woodpecker reads all of its files at the pipeline's commit with one query to the GitHub GraphQL API (`https://api.github.com/graphql`, or `<WOODPECKER_GITHUB_URL>/api/graphql` for GitHub Enterprise Server) instead of one REST request per file.
+Subfolders and binary files are skipped. A file whose content GraphQL returns truncated or not at all is fetched again through the REST contents API. A single config file is always fetched through the REST API.
+
+The GraphQL query uses the repository user's OAuth token, the same one used for the REST API, so no extra scope is needed.

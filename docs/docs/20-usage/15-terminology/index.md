@@ -30,6 +30,8 @@
 
 ![Woodpecker architecture](architecture.svg)
 
+The forge sends events to the server's webhook endpoint. The server then fetches the pipeline config from the forge at the event's commit. The diagram's editable source is `architecture.excalidraw` next to `architecture.svg`.
+
 ## Pipeline, workflow & step
 
 ![Relation between pipelines, workflows and steps](pipeline-workflow-step.svg)

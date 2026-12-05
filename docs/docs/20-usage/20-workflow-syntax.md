@@ -282,7 +282,7 @@ when:
 The available events are:
 
 - `push`: triggered when a commit is pushed to a branch.
-- `pull_request`: triggered when a pull request is opened or a new commit is pushed to it.
+- `pull_request`: triggered when a pull request is opened or a new commit is pushed to it. On GitHub it is also triggered when a pull request is reopened or marked ready for review (`ready_for_review`); use [`CI_COMMIT_PULL_REQUEST_DRAFT`](./50-environment.md#ci_commit_pull_request_draft-forge-support) to skip draft pull requests.
 - `pull_request_closed`: triggered when a pull request is closed or merged.
 - `tag`: triggered when a tag is pushed.
 - `release`: triggered when a release, pre-release or draft is created. (You can apply further filters using [evaluate](#evaluate) with [environment variables](./50-environment.md#built-in-environment-variables).)
