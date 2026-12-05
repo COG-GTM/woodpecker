@@ -119,13 +119,15 @@ Configures the GitHub OAuth client to only obtain a token that can manage public
 
 ### Webhook events
 
-Woodpecker starts a `pull_request` pipeline for the GitHub pull request actions `opened`, `synchronize`, `reopened` and `ready_for_review`, and a `pull_request_closed` pipeline for `closed`. Other pull request actions are ignored. The pull request's draft state is passed to pipelines as [`CI_COMMIT_PULL_REQUEST_DRAFT`](../../../20-usage/50-environment.md#ci_commit_pull_request_draft-forge-support).
+Woodpecker starts a `pull_request` pipeline for the GitHub pull request actions `opened`, `synchronize`, `reopened` and `ready_for_review`, and a `pull_request_closed` pipeline for `closed`. Other pull request actions are ignored, and no pull request pipeline is started if pull requests are disabled in the repository settings; approval rules still apply. The pull request's draft state is passed to pipelines as [`CI_COMMIT_PULL_REQUEST_DRAFT`](../../../20-usage/50-environment.md#ci_commit_pull_request_draft-forge-support).
 
-GitHub marks a webhook delivery as failed if it gets no response within 10 seconds. Woodpecker waits at most [`WOODPECKER_WEBHOOK_SYNC_TIMEOUT`](../10-server.md#webhook_sync_timeout) (default 5s) for the pipeline to be created, then answers `202 Accepted` and finishes creating it in the background. Errors from background creation are only written to the server log, not to the GitHub delivery. See [`WOODPECKER_FORGE_TIMEOUT`](../10-server.md#forge_timeout) before raising the config fetch timeout.
+GitHub marks a webhook delivery as failed if it gets no response within 10 seconds. Once the webhook is parsed, Woodpecker waits at most [`WOODPECKER_WEBHOOK_SYNC_TIMEOUT`](../10-server.md#webhook_sync_timeout) (default 5s) for the pipeline to be created, then answers `202 Accepted` and finishes creating it in the background.
+Time spent before that, such as listing a pull request's changed files, counts against GitHub's 10 seconds but not against the sync timeout. Within the sync timeout the response is `200` (pipeline created), `204` (no workflow matched) or an error.
+After a `202`, GitHub does not see the result: config fetch and parse errors are shown on the pipeline in Woodpecker, and other errors are only written to the server log. See [`WOODPECKER_FORGE_TIMEOUT`](../10-server.md#forge_timeout) before raising the config fetch timeout.
 
 ### Fetching the pipeline config
 
 When the pipeline config is a folder (by default `.woodpecker/`), Woodpecker reads all of its files at the pipeline's commit with one query to the GitHub GraphQL API (`https://api.github.com/graphql`, or `<WOODPECKER_GITHUB_URL>/api/graphql` for GitHub Enterprise Server) instead of one REST request per file.
-Subfolders and binary files are skipped. A file whose content GraphQL returns truncated or not at all is fetched again through the REST contents API. A single config file is always fetched through the REST API.
+Subfolders and binary files are skipped. A file whose content GraphQL returns truncated or not at all is fetched again through the REST contents API; if the GraphQL response contains errors, the fetch fails without falling back. A single config file is always fetched through the REST API.
 
 The GraphQL query uses the repository user's OAuth token, the same one used for the REST API, so no extra scope is needed.
