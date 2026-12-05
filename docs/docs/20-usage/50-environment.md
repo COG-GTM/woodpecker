@@ -240,7 +240,7 @@ For pull request events, `CI_COMMIT_PULL_REQUEST_DRAFT` is set to `true` or `fal
 
 On unsupported forges the variable is still set to `false`.
 
-On GitHub, marking a draft pull request as ready for review sends a `ready_for_review` webhook, which starts a new `pull_request` pipeline with `CI_COMMIT_PULL_REQUEST_DRAFT=false`. Together, these let a workflow skip drafts and still run once the pull request is ready:
+On GitHub, marking a draft pull request as ready for review sends a `ready_for_review` webhook, which starts a new `pull_request` pipeline with `CI_COMMIT_PULL_REQUEST_DRAFT=false`. Together, these let a workflow skip drafts and still run once the pull request is ready (unless the pull request title contains a skip-CI marker such as `[skip ci]`):
 
 ```yaml
 when:
