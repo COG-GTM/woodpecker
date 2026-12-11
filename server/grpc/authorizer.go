@@ -16,7 +16,6 @@ package grpc
 
 import (
 	"context"
-	"fmt"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -49,6 +48,10 @@ func newStreamContextWrapper(inner grpc.ServerStream) StreamContextWrapper {
 		ctx,
 	}
 }
+
+// agentIDContextKey stores the JWT-verified agent id. It is unexported so only
+// the authorizer can set it; client-supplied metadata cannot spoof it.
+type agentIDContextKey struct{}
 
 type Authorizer struct {
 	jwtManager *JWTManager
@@ -101,7 +104,9 @@ func (a *Authorizer) authorize(ctx context.Context, fullMethod string) (context.
 		return ctx, status.Errorf(codes.Unauthenticated, "access token is invalid: %v", err)
 	}
 
-	md.Append("agent_id", fmt.Sprintf("%d", claims.AgentID))
+	md = md.Copy()
+	md.Delete("agent_id")
+	ctx = metadata.NewIncomingContext(ctx, md)
 
-	return metadata.NewIncomingContext(ctx, md), nil
+	return context.WithValue(ctx, agentIDContextKey{}, claims.AgentID), nil
 }

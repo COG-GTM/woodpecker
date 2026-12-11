@@ -470,14 +470,14 @@ func (s *RPC) RegisterAgent(ctx context.Context, info rpc.AgentInfo) (int64, err
 // UnregisterAgent removes the agent from the database.
 func (s *RPC) UnregisterAgent(ctx context.Context) error {
 	agent, err := s.getAgentFromContext(ctx)
+	if err != nil {
+		return err
+	}
 	if !agent.IsSystemAgent() {
 		// registered with individual agent token -> do not unregister
 		return nil
 	}
 	log.Debug().Msgf("un-registering agent with ID %d", agent.ID)
-	if err != nil {
-		return err
-	}
 
 	err = s.store.AgentDelete(agent)
 
@@ -591,20 +591,9 @@ func (s *RPC) notify(repo *model.Repo, pipeline *model.Pipeline) (err error) {
 }
 
 func (s *RPC) getAgentFromContext(ctx context.Context) (*model.Agent, error) {
-	md, ok := grpcMetadata.FromIncomingContext(ctx)
+	agentID, ok := ctx.Value(agentIDContextKey{}).(int64)
 	if !ok {
-		return nil, errors.New("metadata is not provided")
-	}
-
-	values := md["agent_id"]
-	if len(values) == 0 {
 		return nil, errors.New("agent_id is not provided")
-	}
-
-	_agentID := values[0]
-	agentID, err := strconv.ParseInt(_agentID, 10, 64)
-	if err != nil {
-		return nil, errors.New("agent_id is not a valid integer")
 	}
 
 	return s.store.AgentFind(agentID)
