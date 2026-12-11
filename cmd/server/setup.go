@@ -153,6 +153,38 @@ func setupJWTSecret(_store store.Store) (string, error) {
 	return jwtSecret, nil
 }
 
+const (
+	grpcSecretID              = "grpc-secret"
+	insecureDefaultGRPCSecret = "secret"
+)
+
+func setupGRPCSecret(c *cli.Command, _store store.Store) (string, error) {
+	if grpcSecret := c.String("grpc-secret"); grpcSecret != "" {
+		if grpcSecret == insecureDefaultGRPCSecret {
+			return "", errors.New("WOODPECKER_GRPC_SECRET must not be set to the insecure well-known value \"secret\"; set a strong random value or unset it to have one generated")
+		}
+		return grpcSecret, nil
+	}
+
+	grpcSecret, err := _store.ServerConfigGet(grpcSecretID)
+	if errors.Is(err, types.RecordNotExist) {
+		grpcSecret = base32.StdEncoding.EncodeToString(
+			securecookie.GenerateRandomKey(32),
+		)
+		if err := _store.ServerConfigSet(grpcSecretID, grpcSecret); err != nil {
+			return "", err
+		}
+		log.Debug().Msg("created grpc secret")
+		return grpcSecret, nil
+	}
+
+	if err != nil {
+		return "", err
+	}
+
+	return grpcSecret, nil
+}
+
 func setupEvilGlobals(ctx context.Context, c *cli.Command, s store.Store) (err error) {
 	// services
 	server.Config.Services.Logs = logging.New()

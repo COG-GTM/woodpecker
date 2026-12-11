@@ -116,8 +116,7 @@ var flags = append([]cli.Flag{
 			cli.File(os.Getenv("WOODPECKER_GRPC_SECRET_FILE")),
 			cli.EnvVar("WOODPECKER_GRPC_SECRET")),
 		Name:  "grpc-secret",
-		Usage: "grpc jwt secret",
-		Value: "secret",
+		Usage: "grpc jwt secret; if unset a random secret is generated and stored in the database",
 		Config: cli.StringConfig{
 			TrimSpace: true,
 		},

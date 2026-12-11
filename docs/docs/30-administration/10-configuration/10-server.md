@@ -722,9 +722,11 @@ Configures the gRPC listener port.
 ### GRPC_SECRET
 
 - Name: `WOODPECKER_GRPC_SECRET`
-- Default: `secret`
+- Default: none (a random secret is generated and stored in the database)
 
-Configures the gRPC JWT secret.
+Configures the gRPC JWT secret used to sign agent access tokens.
+If unset, the server generates a random secret on first start and persists it.
+The well-known value `secret` is rejected at startup.
 
 ---
 
