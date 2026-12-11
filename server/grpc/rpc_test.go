@@ -15,6 +15,7 @@
 package grpc
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -53,8 +54,8 @@ func TestRegisterAgent(t *testing.T) {
 			store: store,
 		}
 		ctx := metadata.NewIncomingContext(
-			t.Context(),
-			metadata.Pairs("hostname", "hostname", "agent_id", "1337"),
+			context.WithValue(t.Context(), agentIDContextKey{}, int64(1337)),
+			metadata.Pairs("hostname", "hostname"),
 		)
 		agentID, err := grpc.RegisterAgent(ctx, rpc.AgentInfo{
 			Version:  "version",
@@ -95,8 +96,8 @@ func TestRegisterAgent(t *testing.T) {
 			store: store,
 		}
 		ctx := metadata.NewIncomingContext(
-			t.Context(),
-			metadata.Pairs("hostname", "newHostname", "agent_id", "1337"),
+			context.WithValue(t.Context(), agentIDContextKey{}, int64(1337)),
+			metadata.Pairs("hostname", "newHostname"),
 		)
 		agentID, err := grpc.RegisterAgent(ctx, rpc.AgentInfo{
 			Version:  "version",
